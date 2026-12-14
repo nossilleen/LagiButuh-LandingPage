@@ -1,0 +1,61 @@
+name: Deploy website to GitHub Pages
+
+# This repo is a plain static site: index.html, site.css, assets/, fonts/.
+# There is no Astro (or any other) build step. Every reference in the HTML and
+# CSS is relative ("site.css", "assets/brand_star.svg", "fonts/*.ttf") and the
+# internal links are fragment links ("#katalog"), so the site works unchanged
+# under https://<user>.github.io/<repo>/ without a base path.
+#
+# The Flutter app in "mobile app/" is not part of the website and is not copied
+# into the artifact.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a running deploy finish; queue the next one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble the static site into dist/
+        run: |
+          set -euo pipefail
+          rm -rf dist
+          mkdir -p dist
+          cp index.html site.css dist/
+          cp -r assets fonts dist/
+          # Fail the build if a required file is missing.
+          test -f dist/index.html
+          test -f dist/site.css
+          test -f dist/assets/brand_star.svg
+          test -f dist/fonts/PlusJakartaSans-Bold.ttf
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
