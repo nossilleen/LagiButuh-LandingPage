@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof and certainty studies — Satu Pintu</title>
+<link rel="stylesheet" href="satu-pintu.css">
+<style>
+  .proof__split { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: clamp(22px,4vw,52px); align-items: start; }
+  .factlist { border-top: 1.5px solid var(--ink); margin-top: 26px; }
+  .factlist > div { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--blue-border); font-size: 13.5px; color: var(--ink-2); }
+  .factlist b { color: var(--ink); font-weight: 700; }
+  .factlist .n { font-size: 11px; font-weight: 800; color: var(--ink-3); padding-top: 2px; }
+  .artifacts { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; margin-top: 18px; }
+  .handover-grid { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: clamp(14px,2vw,28px); align-items: center; margin-top: 30px; }
+  .connector { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ink-3); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+  .connector .line { width: 40px; height: 2px; background: var(--blue-border); }
+  @media (max-width: 900px) {
+    .proof__split { grid-template-columns: minmax(0,1fr); }
+    .artifacts { grid-template-columns: minmax(0,1fr); }
+    .handover-grid { grid-template-columns: minmax(0,1fr); }
+    .connector { flex-direction: row; justify-content: center; }
+    .connector .line { width: 2px; height: 22px; }
+  }
+</style>
+</head>
+<body data-w="full">
+
+<div class="exam">
+  <strong>Bukti &amp; kepastian · 4 pendekatan</strong>
+  <div class="group" data-tabs><span class="lbl">Varian</span></div>
+  <div class="group" data-widths><span class="lbl">Lebar</span></div>
+  <span class="spacer"></span>
+  <a href="index.html">← Semua studi</a>
+</div>
+
+<div class="canvas">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="shot-pickup" viewBox="0 0 320 220">
+    <rect width="320" height="220" fill="#E8F3FA"/>
+    <ellipse cx="170" cy="196" rx="140" ry="18" fill="#D3EAB8"/>
+    <rect x="150" y="40" width="120" height="160" rx="56" fill="#C7DAF4"/>
+    <rect x="162" y="54" width="96" height="146" rx="46" fill="#FFFFFF"/>
+    <circle cx="242" cy="140" r="4" fill="#1B60D5"/>
+    <rect x="128" y="176" width="150" height="18" rx="6" fill="#CBE9AC"/>
+    <rect x="48" y="118" width="66" height="60" rx="12" fill="#E4EDF9"/>
+    <path d="M50 140 H112" stroke="#0F172A" stroke-opacity="0.16" stroke-width="2"/>
+    <rect x="78" y="126" width="56" height="54" rx="12" fill="#E4EDF9"/>
+    <path d="M80 148 H132" stroke="#0F172A" stroke-opacity="0.16" stroke-width="2"/>
+    <path d="M34 166 H152 L142 196 H46 Z" fill="#BFE29A"/>
+    <rect x="26" y="156" width="134" height="18" rx="8" fill="#BFE29A"/>
+  </symbol>
+
+  <symbol id="shot-weigh" viewBox="0 0 320 220">
+    <rect width="320" height="220" fill="#F1F5F9"/>
+    <ellipse cx="160" cy="188" rx="120" ry="16" fill="#E2E8F0"/>
+    <rect x="70" y="152" width="180" height="26" rx="10" fill="#CBD5E1"/>
+    <rect x="150" y="178" width="20" height="12" rx="4" fill="#94A3B8"/>
+    <rect x="112" y="96" width="66" height="52" rx="9" fill="#E4EDF9"/>
+    <path d="M114 118 H176" stroke="#0F172A" stroke-opacity="0.16" stroke-width="2"/>
+    <rect x="150" y="104" width="52" height="50" rx="9" fill="#E4EDF9"/>
+    <path d="M152 126 H200" stroke="#0F172A" stroke-opacity="0.16" stroke-width="2"/>
+    <path d="M88 134 H232 L220 156 H100 Z" fill="#BFE29A"/>
+    <rect x="78" y="122" width="164" height="18" rx="8" fill="#BFE29A"/>
+    <rect x="240" y="96" width="42" height="30" rx="5" fill="#0F172A" fill-opacity="0.82"/>
+    <rect x="246" y="102" width="30" height="8" rx="2" fill="#9BE22D"/>
+    <rect x="246" y="114" width="18" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.6"/>
+  </symbol>
+
+  <symbol id="shot-deliver" viewBox="0 0 320 220">
+    <rect width="320" height="220" fill="#E9F6E1"/>
+    <ellipse cx="160" cy="196" rx="140" ry="18" fill="#D3EAB8"/>
+    <rect x="96" y="34" width="128" height="166" rx="60" fill="#C7DAF4"/>
+    <rect x="108" y="48" width="104" height="152" rx="50" fill="#FFFFFF"/>
+    <rect x="128" y="96" width="64" height="66" rx="8" fill="#C7DAF4" fill-opacity="0.5"/>
+    <circle cx="192" cy="150" r="4" fill="#1B60D5"/>
+    <rect x="86" y="176" width="148" height="18" rx="6" fill="#CBE9AC"/>
+    <rect x="130" y="128" width="60" height="48" rx="7" fill="#F6E7CE"/>
+    <rect x="154" y="128" width="12" height="48" fill="#E2CDA6"/>
+    <path d="M130 150 H190" stroke="#0F172A" stroke-opacity="0.18" stroke-width="2"/>
+  </symbol>
+
+  <symbol id="shot-done" viewBox="0 0 320 220">
+    <rect width="320" height="220" fill="#F8FAFC"/>
+    <ellipse cx="160" cy="192" rx="118" ry="16" fill="#EEF2F7"/>
+    <rect x="60" y="150" width="200" height="16" rx="8" fill="#E2E8F0"/>
+    <rect x="96" y="86" width="128" height="66" rx="10" fill="#F6E7CE"/>
+    <rect x="148" y="86" width="24" height="66" fill="#E2CDA6"/>
+    <path d="M96 120 H224" stroke="#0F172A" stroke-opacity="0.16" stroke-width="2"/>
+    <circle cx="224" cy="74" r="20" fill="#10B981"/>
+    <path d="M214 74l7 8 14-16" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- ======================================================================
+     P1 — Struk: the receipt as the hero of the block
+     ====================================================================== -->
+<section class="variant" id="p1" data-name="P1 Struk">
+  <div class="proof" style="background:var(--bg)">
+    <div class="wrap">
+      <div class="proof__split">
+        <div>
+          <p class="kicker">Bukti, bukan janji</p>
+          <h2 class="display display--m" style="margin-top:12px">Angkanya muncul<br>sebelum kamu bayar.</h2>
+          <p class="lead">Harga dihitung di server dari tarif usaha, bukan di aplikasi. Berat aktual menggantikan perkiraan, dan kamu melihat perubahannya sebelum disimpan.</p>
+          <div class="factlist">
+            <div><span class="n">01</span><span><b>Tarif dari merchant.</b> Setiap baris struk bisa ditelusuri ke layanan yang mereka publikasikan.</span></div>
+            <div><span class="n">02</span><span><b>Ongkir ditulis terpisah.</b> Termasuk bila gratis, dengan syaratnya.</span></div>
+            <div><span class="n">03</span><span><b>Bukti saat serah-terima.</b> PIN 6 digit dan foto antar, tersimpan di riwayat pesanan.</span></div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#p1">Lihat layanan di sekitar saya</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="slip" style="max-width:420px; margin-left:auto">
+            <div class="slip__brand">
+              <b>LagiButuh</b>
+              <span>Struk pesanan</span>
+            </div>
+            <hr>
+            <div class="slip__store">QnC Laundry NBL Baloi</div>
+            <div class="slip__meta">No. LB-2606-0412 · 14 Des 2026, 14.02</div>
+            <hr>
+            <div class="slip__item"><span>Cuci Kering Lipat ×7,5 kg</span><span class="tnum">Rp52.500</span></div>
+            <div class="slip__item" style="color:var(--ink-3); font-size:11.5px"><span>Perkiraan awal 6 kg</span><span class="tnum">Rp42.000</span></div>
+            <hr>
+            <div class="slip__row"><span>Subtotal</span><b class="tnum">Rp52.500</b></div>
+            <div class="slip__row"><span>Ongkir</span><b class="tnum">Rp0</b></div>
+            <div class="slip__row" style="font-size:11.5px"><span>Antar-jemput gratis, min. Rp50.000</span><span></span></div>
+            <div class="slip__total"><span>TOTAL</span><b class="tnum">Rp52.500</b></div>
+            <div class="slip__row" style="margin-top:10px"><span>Pembayaran</span><b>QRIS · Dibayar</b></div>
+            <div class="slip__foot">Terima kasih telah menggunakan LagiButuh</div>
+          </div>
+          <p class="small" style="text-align:right; margin:12px 0 0">Contoh struk dari pesanan katalog Batam. Tarif QnC Rp7.000/kg.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="why">
+    <h3>Kenapa komposisi ini</h3>
+    <ul>
+      <li><strong>Struk yang sudah ada.</strong> Susunan baris, pemisah putus-putus, dan kalimat penutup diambil dari e-receipt aplikasi. Bukan panel promosi yang meniru struk.</li>
+      <li><strong>Angka tabular, satu aksen lime.</strong> Hanya baris TOTAL memakai bidang lime dengan tinta `blueDark` (6,94:1), satu-satunya tempat warna itu boleh membawa teks.</li>
+      <li><strong>Perubahan berat ikut ditampilkan.</strong> Baris perkiraan Rp42.000 tetap terlihat di atas total Rp52.500. Ini yang membuat klaim “transparan” bisa diperiksa.</li>
+      <li>Risiko: struk panjang mendorong bukti PIN ke bawah. Karena itu PIN dan foto naik ke blok berikutnya, bukan di dalam struk.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================================
+     P2 — Serah terima: two handovers
+     ====================================================================== -->
+<section class="variant" id="p2" data-name="P2 Serah terima" hidden>
+  <div class="proof" style="background:var(--wash-end)">
+    <div class="wrap">
+      <div style="max-width:44ch">
+        <p class="kicker">Dua kali barang berpindah</p>
+        <h2 class="display display--m" style="margin-top:12px">Dijemput dari tanganmu.<br>Diantar ke tanganmu.</h2>
+        <p class="lead">Barang tidak hilang di tengah jalan tanpa catatan. Setiap serah-terima punya waktu, nama, dan bukti.</p>
+      </div>
+
+      <div class="handover-grid">
+        <div class="handover">
+          <div class="handover__label"><span>01 · Saat dijemput</span><span>14.12</span></div>
+          <h4>Kurir memotret cucianmu</h4>
+          <p>Joko dari QnC Laundry memindai label dan mengunggah foto kondisi awal. Kamu menerima kabar di aplikasi.</p>
+          <div class="shot" style="margin-top:14px">
+            <svg viewBox="0 0 320 220" role="img" aria-label="Foto jemput: keranjang cucian di depan pintu"><use href="#shot-pickup"/></svg>
+            <span class="shot__tag">Foto jemput · Joko</span>
+          </div>
+        </div>
+
+        <div class="connector">
+          <span class="line"></span>
+          <span>3 jam</span>
+          <span class="line"></span>
+        </div>
+
+        <div class="handover">
+          <div class="handover__label"><span>02 · Saat diantar</span><span>16.31</span></div>
+          <h4>PIN 6 digit, lalu foto bukti</h4>
+          <p>Kamu memberi kode saat menerima barang. Kurir mengunggah foto serah-terima. Pesanan ditutup setelah keduanya cocok.</p>
+          <div class="pinbox" aria-label="Contoh PIN enam digit">
+            <span class="on">4</span><span class="on">8</span><span class="on">2</span><span class="on">0</span><span class="on">6</span><span class="on">1</span>
+          </div>
+          <div class="shot" style="margin-top:14px">
+            <svg viewBox="0 0 320 220" role="img" aria-label="Foto antar: paket di depan pintu"><use href="#shot-deliver"/></svg>
+            <span class="shot__tag">Foto antar · 16.31</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="meta" style="margin-top:22px; max-width:64ch">Bila kamu tidak di rumah, pesanan tetap bisa diterima dengan titip di tempat aman dan foto bukti. Opsi ini dipilih 54% responden survei tim.</p>
+    </div>
+  </div>
+
+  <div class="why">
+    <h3>Kenapa komposisi ini</h3>
+    <ul>
+      <li><strong>Dua, bukan satu.</strong> Janji produk berlaku dua kali: saat ambil dan saat antar. Satu komponen “keamanan” akan menyembunyikan fakta ini.</li>
+      <li><strong>Komponen nyata.</strong> Kolom PIN, kartu foto, dan label waktu meniru bagian layar pelacakan; yang digambar hanya isi fotonya.</li>
+      <li><strong>Kalimat dari aturan privasi.</strong> PIN adalah bukti serah-terima; karena itu PIN tidak ditampilkan sebagai angka promosi di hero, hanya di bagian bukti.</li>
+      <li>Risiko: dua kartu besar bisa terasa seperti dua fitur bersaing. Penghubung “3 jam” membuatnya satu alur.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================================
+     P3 — Tiga jaminan: the ledger of claims with artifacts
+     ====================================================================== -->
+<section class="variant" id="p3" data-name="P3 Tiga jaminan" hidden>
+  <div class="proof" style="background:var(--bg)">
+    <div class="wrap">
+      <div class="journey__head" style="margin-bottom:clamp(22px,3vw,34px)">
+        <div>
+          <p class="kicker">Yang bisa kamu periksa</p>
+          <h2 class="display display--m" style="margin-top:12px; max-width:18ch">Tiga hal yang biasanya tidak jelas.</h2>
+        </div>
+        <p class="meta" style="max-width:32ch; margin:0">Harga, berat, dan serah-terima. Ketiganya punya layar di aplikasi dan bukti yang tersimpan.</p>
+      </div>
+
+      <div class="guarantees">
+        <div class="guarantee">
+          <div class="guarantee__n">01</div>
+          <div>
+            <h4>Harga dari server,<br>bukan dari aplikasi.</h4>
+            <p>Tarif diambil dari layanan yang dipublikasikan merchant. Yang kamu lihat di katalog adalah yang ditagih.</p>
+          </div>
+          <div>
+            <div style="border:var(--hair); border-radius:10px; padding:12px 14px; background:#fff">
+              <div class="slip__row"><span>Cuci Kering Lipat ×7,5 kg</span><b class="tnum">Rp52.500</b></div>
+              <div class="slip__row"><span>Ongkir</span><b class="tnum">Rp0</b></div>
+              <div class="slip__row" style="border-top:1px solid var(--divider); margin-top:6px; padding-top:8px"><span><b>TOTAL</b></span><b class="tnum">Rp52.500</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guarantee">
+          <div class="guarantee__n">02</div>
+          <div>
+            <h4>Yang ditimbang,<br>bukan yang diperkirakan.</h4>
+            <p>Kamu memasukkan perkiraan. Toko menimbang aktual. Selisihnya muncul sebagai satu baris, dan kamu melihatnya sebelum tagihan disimpan.</p>
+          </div>
+          <div>
+            <div class="beforeafter">
+              <div class="ba__cell"><span>Perkiraanmu</span><b class="tnum">6 kg</b></div>
+              <div class="ba__arrow">→</div>
+              <div class="ba__cell"><span>Ditimbang toko</span><b class="tnum">7,5 kg</b></div>
+            </div>
+            <div class="divider-note">Total naik Rp10.500. Tidak ada biaya lain di luar baris ini.</div>
+          </div>
+        </div>
+
+        <div class="guarantee">
+          <div class="guarantee__n">03</div>
+          <div>
+            <h4>Diserahkan dengan<br>PIN dan foto.</h4>
+            <p>PIN hanya kamu yang tahu. Foto bukti hanya terlihat oleh kamu, toko, dan kurir.</p>
+          </div>
+          <div>
+            <div class="pinbox" aria-label="Contoh PIN enam digit">
+              <span class="on">4</span><span class="on">8</span><span class="on">2</span><span class="on">0</span><span class="on">6</span><span class="on">1</span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center; margin-top:12px">
+              <div class="shot" style="width:104px; flex:none">
+                <svg viewBox="0 0 320 220" role="img" aria-label="Foto bukti antar"><use href="#shot-done"/></svg>
+              </div>
+              <p class="small" style="margin:0">Bukti antar tersimpan di riwayat pesanan. Berguna saat ada sengketa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="why">
+    <h3>Kenapa komposisi ini</h3>
+    <ul>
+      <li><strong>Tiga klaim, tiga benda.</strong> Setiap baris membawa bukti kecilnya sendiri, jadi pembaca tidak perlu percaya pada kata sifat.</li>
+      <li><strong>Tanpa kartu.</strong> Hanya garis rambut dan satu baris tipografi besar per klaim. Ini bahasa halaman detail pesanan, bukan bahasa dashboard.</li>
+      <li><strong>Menjelaskan alur timbang.</strong> Kenaikan Rp10.500 ditampilkan terbuka. Ini praktik terbaik dari UX_PRINCIPLES §10 (transparansi) yang paling jarang dilakukan pesaing.</li>
+      <li>Risiko: tiga klaim sekaligus bisa melemahkan satu sama lain. Bila hanya satu yang boleh tinggal, pilih nomor 2.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================================
+     P4 — Album bukti: the photo record
+     ====================================================================== -->
+<section class="variant" id="p4" data-name="P4 Album bukti" hidden>
+  <div class="proof" style="background:var(--wash-end)">
+    <div class="wrap">
+      <div class="journey__head" style="margin-bottom:clamp(20px,3vw,30px)">
+        <div>
+          <p class="kicker">Rekaman pesanan</p>
+          <h2 class="display display--m" style="margin-top:12px; max-width:16ch">Empat foto, satu pesanan.</h2>
+        </div>
+        <p class="meta" style="max-width:34ch; margin:0">Bukan galeri promosi. Ini rekaman kerja: kapan cucian diambil, berapa beratnya, dan bagaimana barang kembali.</p>
+      </div>
+
+      <div class="album">
+        <div class="album__card">
+          <div class="shot">
+            <svg viewBox="0 0 320 220" role="img" aria-label="Foto jemput"><use href="#shot-pickup"/></svg>
+          </div>
+          <div class="album__cap"><b>Dijemput</b><span class="tnum">14.12 · Joko</span></div>
+        </div>
+        <div class="album__card">
+          <div class="shot">
+            <svg viewBox="0 0 320 220" role="img" aria-label="Foto timbangan"><use href="#shot-weigh"/></svg>
+          </div>
+          <div class="album__cap"><b>Ditimbang</b><span class="tnum">14.32 · 7,5 kg</span></div>
+        </div>
+        <div class="album__card">
+          <div class="shot">
+            <svg viewBox="0 0 320 220" role="img" aria-label="Foto antar"><use href="#shot-deliver"/></svg>
+          </div>
+          <div class="album__cap"><b>Diantar</b><span class="tnum">16.28 · Joko</span></div>
+        </div>
+        <div class="album__card">
+          <div class="shot">
+            <svg viewBox="0 0 320 220" role="img" aria-label="Foto selesai"><use href="#shot-done"/></svg>
+          </div>
+          <div class="album__cap"><b>Selesai</b><span class="tnum">16.31 · PIN cocok</span></div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-top:22px; border-top:1px solid var(--blue-border); padding-top:16px">
+        <p class="small" style="margin:0; max-width:56ch">Foto diambil oleh kurir toko lewat aplikasi. Foto bukti bersifat privat: hanya pelanggan, toko, dan kurir yang bisa melihatnya.</p>
+        <p class="small" style="margin:0"><b style="color:var(--ink)">Contoh pesanan LB-2606-0412</b> · QnC Laundry NBL Baloi</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="why">
+    <h3>Kenapa komposisi ini</h3>
+    <ul>
+      <li><strong>Bukti terasa seperti bukti.</strong> Empat rekaman berurutan dengan jam menunjukkan pekerjaan yang sungguh terjadi, bukan daftar fitur.</li>
+      <li><strong>Tetap jujur soal gambar.</strong> Foto di prototipe ini digambar sebagai diagram datar, bukan foto asli. Di situs jadi, hanya tangkapan nyata dari aplikasi yang boleh dipakai, atau diagram seperti ini dengan label “ilustrasi”.</li>
+      <li><strong>Menyebut privasi.</strong> Baris kaki menyatakan siapa yang bisa melihat foto. Ini aturan UX_PRINCIPLES §19 yang jarang tampil di halaman pemasaran.</li>
+      <li>Risiko: empat kotak berjajar mudah menjadi pola galeri generik. Yang menyelamatkannya adalah jam, nama, dan angka berat di setiap label.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<script src="study.js"></script>
+</body>
+</html>

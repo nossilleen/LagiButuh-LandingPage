@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eksplorasi v2 — Pintu</title>
+<link rel="stylesheet" href="pintu.css?v=18">
+<style>
+  body { background: #f3efe5; }
+  .shell { max-width: 1000px; margin: 0 auto; padding: 64px 24px 80px; }
+  h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.04em; margin: 0 0 8px; }
+  .sub { color: #475569; margin: 0 0 40px; max-width: 60ch; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
+  .card { display: block; padding: 22px; background: var(--blue); color: var(--warm); text-decoration: none; border-radius: 4px; }
+  .card:nth-child(2) { background: var(--blue); }
+  .card span { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mist); }
+  .card b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-top: 40px; }
+  .card em { font-style: normal; color: var(--green); }
+  .card p { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--mist); }
+  .card:hover { outline: 3px solid var(--green); outline-offset: 2px; }
+  .notes { margin-top: 44px; display: grid; gap: 28px; grid-template-columns: repeat(3, 1fr); font-size: 13px; line-height: 1.6; color: #3d4a5c; }
+  .notes h2 { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6b7789; margin: 0 0 8px; }
+  .notes p { margin: 0 0 8px; }
+  @media (max-width: 760px) { .grid, .notes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <h1>Eksplorasi v2 — “Pintu”</h1>
+  <p class="sub">Tiga band, tiga komposisi. Semua memakai biru sebagai bidang utama, warm white
+    sebagai kanvas, dan hijau hanya untuk satu momen. Tidak ada gradien.</p>
+
+  <div class="grid">
+    <a class="card" href="hero.html">
+      <span>Hero</span>
+      <b>Pintu<em>.</em></b>
+      <p>Judul menembus lengkung pintu. Barang belanja berdiri di ambang, cap hijau menempel di lengkung.</p>
+    </a>
+    <a class="card" href="journey.html">
+      <span>Journey</span>
+      <b>Rel<em>.</em></b>
+      <p>Satu rel, lima titik. Kantong laundry berdiri di rel dan menggantikan titik “Diproses”.</p>
+    </a>
+    <a class="card" href="proof.html">
+      <span>Proof</span>
+      <b>Struk<em>.</em></b>
+      <p>Struk miring di atas blok biru tua. Cap LUNAS menembus sudutnya, foto bukti menyelip di bawah kertas.</p>
+    </a>
+  </div>
+
+  <div class="notes">
+    <div>
+      <h2>Desktop</h2>
+      <p>Hero: judul 176 px, tiga baris, baris terakhir menembus lengkung biru tua.
+        Pintu dipotong tepi kanan dan bawah. Aksi utama di kiri bawah, bukan di tengah.</p>
+      <p>Journey: rel penuh selebar band. Waktu di atas garis, nama di bawah. Objek besar
+        memutus rel.</p>
+      <p>Proof: dua kolom 1:1. Kertas struk 410 px, miring 5°. Angka total 40 px.</p>
+    </div>
+    <div>
+      <h2>Mobile</h2>
+      <p>Hero: judul empat baris. Pintu jadi lengkung rendah selebar layar, dipotong tepi
+        bawah. Barang berdiri di ambang.</p>
+      <p>Journey: rel jadi tulang vertikal. Waktu di kiri, nama di kanan, kantong di baris
+        “Diproses”. Bukan progress bar.</p>
+      <p>Proof: struk hampir selebar layar, miring 2°. Cap dan foto tetap menembus tepi.</p>
+    </div>
+    <div>
+      <h2>Batas</h2>
+      <p>Data pesanan adalah contoh: LB-2606-0412, 6 → 7,5 kg, Rp52.500, PIN 482061.
+        Harga, jam, dan nama toko nyata.</p>
+      <p>Belum diuji: pembaca layar, teks 200%, perangkat asli.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

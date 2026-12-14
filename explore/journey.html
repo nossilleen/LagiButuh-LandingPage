@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order journey studies — Satu Pintu</title>
+<link rel="stylesheet" href="satu-pintu.css">
+<style>
+  .sides-mobile { display: none; }
+  .route__axis { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 4px; }
+  .route__label { font-size: 12.5px; color: var(--ink-2); }
+  .route__label b { display: block; font-size: 14px; color: var(--ink); font-weight: 700; }
+  .route__stage { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-dark); margin-top: 4px; }
+  @media (max-width: 900px) {
+    .sides-mobile { display: block; margin-top: 20px; }
+    .route__label { font-size: 11px; }
+    .route__label b { font-size: 12.5px; }
+    .route__axis { gap: 8px; }
+  }
+</style>
+</head>
+<body data-w="full">
+
+<div class="exam">
+  <strong>Order journey · 4 pendekatan</strong>
+  <div class="group" data-tabs><span class="lbl">Varian</span></div>
+  <div class="group" data-widths><span class="lbl">Lebar</span></div>
+  <span class="spacer"></span>
+  <a href="index.html">← Semua studi</a>
+</div>
+
+<!-- ======================================================================
+     J1 — Rel: the product rail, widened
+     ====================================================================== -->
+<section class="variant" id="j1" data-name="J1 Rel">
+  <div class="journey lime-field" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="journey__head">
+        <div>
+          <p class="kicker">Cara kerja pesanan</p>
+          <h2 class="display display--m" style="margin-top:12px; max-width:16ch">Lima langkah, satu pesanan.</h2>
+        </div>
+        <p class="meta" style="max-width:34ch; margin:0">Rel yang sama dipakai di halaman lacak aplikasi. Warnanya sama, kata-katanya sama, dan tahap yang sedang berjalan memakai spark merek.</p>
+      </div>
+
+      <div class="rail" role="list" aria-label="Tahap pesanan">
+        <div class="stop" role="listitem">
+          <div class="node node--done"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p class="stop__name">Pesanan dibuat</p>
+          <p class="stop__time tnum">14.02</p>
+          <p class="stop__note">Kamu memilih toko, layanan, dan jam jemput.</p>
+        </div>
+        <div class="stop" role="listitem">
+          <div class="node node--done"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p class="stop__name">Dijemput</p>
+          <p class="stop__time tnum">14.12 · Joko</p>
+          <p class="stop__note">Kurir toko memindai label dan memotret cucian.</p>
+        </div>
+        <div class="stop" role="listitem">
+          <div class="node node--now"><img src="assets/brand_star.svg" alt=""></div>
+          <p class="stop__name stop__name--now">Diproses</p>
+          <p class="stop__time tnum">14.32</p>
+          <span class="stop__now">KINI</span>
+          <p class="stop__note">Ditimbang 6,2 kg. Cuci, kering, lipat.</p>
+        </div>
+        <div class="stop" role="listitem">
+          <div class="node"></div>
+          <p class="stop__name" style="color:var(--ink-3)">Diantar</p>
+          <p class="stop__time">± 2 jam</p>
+          <p class="stop__note">Kurir membawa pesanan ke alamatmu.</p>
+        </div>
+        <div class="stop" role="listitem">
+          <div class="node"></div>
+          <p class="stop__name" style="color:var(--ink-3)">Selesai</p>
+          <p class="stop__time">PIN 6 digit</p>
+          <p class="stop__note">Kamu memasukkan PIN, bukti foto tersimpan.</p>
+        </div>
+      </div>
+
+      <div class="note-strip">
+        <span><b>Mulai 14.32</b> · Cucian sedang dicuci dan disetrika. Estimasi selesai 16.30.</span>
+        <span class="pin">PIN dikirim saat kurir berangkat</span>
+      </div>
+      <p class="small" style="margin:14px 0 0">Contoh pesanan LB-2606-0412 dari QnC Laundry NBL Baloi. Waktu ilustrasi.</p>
+    </div>
+    <div style="height:clamp(36px,5vw,64px)"></div>
+  </div>
+
+  <div class="why">
+    <h3>Kenapa komposisi ini</h3>
+    <ul>
+      <li><strong>Bukan progress bar baru.</strong> Ini komponen yang sama dengan rel di halaman detail pesanan: garis 6 px, simpul selesai hijau bercentang, simpul kini biru dengan spark putih, simpul berikutnya berlubang.</li>
+      <li><strong>Kata asli, bukan ringkasan.</strong> Lima tahap, dengan waktu dan nama kurir. Label “KINI” dan strip catatan di bawah rel juga dari produk.</li>
+      <li><strong>Bertahan di 390 px.</strong> Lima kolom tetap; label turun ke 11 px dan catatan panjang disembunyikan. Tidak ada tahap yang hilang dan tidak ada yang dijahit menjadi ikon.</li>
+      <li>Risiko: pada layar sempit, catatan per tahap hilang. Itu disengaja; catatan yang sama muncul di strip di bawah rel.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================================
+     J2 — Catatan waktu: the ledger composition
+     ====================================================================== -->
+<section class="variant" id="j2" data-name="J2 Catatan waktu" hidden>
+  <div class="journey" style="background:var(--wash-end)">
+    <div class="wrap">
+      <div class="journey__head">
+        <div>
+          <p class="kicker">Riwayat pesanan</p>
+          <h2 class="display display--m" style="margin-top:12px; max-width:18ch">Setiap langkah punya jam.</h2>
+        </div>
+        <p class="meta" style="max-width:34ch; margin:0">Pesanan bukan loncatan status. Ia catatan berurutan yang bisa kamu baca ulang kapan saja, termasuk setelah selesai.</p>
+      </div>
+
+      <div class="ledger">
+        <div class="ledger__row">
+          <div class="ledger__time tnum">14.02</div>
+          <div class="ledger__name">Pesanan dibuat</div>
+          <div class="ledger__note">QnC Laundry NBL Baloi · Cuci Kering Lipat · jadwal jemput 14.00–15.00</div>
+        </div>
+        <div class="ledger__row">
+          <div class="ledger__time tnum">14.12</div>
+          <div class="ledger__name">Dijemput</div>
+          <div class="ledger__note">Joko, kurir toko. Label dipindai, foto cucian tersimpan.</div>
+        </div>
+        <div class="ledger__row ledger__row--now">
+          <div class="ledger__time tnum">14.32</div>
+          <div class="ledger__name">Diproses · sekarang</div>
+          <div class="ledger__note">Ditimbang 6,2 kg. Total akhir Rp43.400, sama dengan perkiraan.</div>
+        </div>
+        <div class="ledger__row ledger__row--future">
+          <div class="ledger__time tnum">± 16.30</div>
+          <div class="ledger__name">Siap diantar</div>
+          <div class="ledger__note">Estimasi, bukan janji. Bila berubah, kamu menerima kabar.</div>
+        </div>
+        <div class="ledger__row ledger__row--future">
+          <div class="ledger__time tnum">—</div>
+          <div class="ledger__name">Selesai</div>
+          <div class="ledger__note">PIN 6 digit dan foto bukti antar.</div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:14px">Waktu ilustrasi. Kolom waktu memakai angka tabular supaya berbaris.</p>
+    </div>
+  </div>
+
+  <div class="why">
+    <h3>Kenapa komposisi ini</h3>
+    <ul>
+      <li><strong>Waktu sebagai struktur.</strong> Rel menunjukkan posisi; catatan menunjukkan bukti. Kolom jam yang rata kiri membuat pesanan terasa seperti dokumen, bukan animasi.</li>
+      <li><strong>Memakai tabel, bukan kartu.</strong> Baris dipisahkan garis rambut, tanpa bayangan. Ini bahasa halaman detail pesanan versi merchant yang sudah disetujui (2026-12-13).</li>
+      <li><strong>Estimasi diberi tanda.</strong> Baris yang belum terjadi berwarna pucat dan memakai “±”. Tidak ada ETA yang dikarang.</li>
+      <li>Risiko: kurang ekspresif untuk pembuka halaman. Paling kuat sebagai blok kedua, setelah rel.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================================
+     J3 — Rute: the drawn route
+     ====================================================================== -->
+<section class="variant" id="j3" data-name="J3 Rute" hidden>
+  <div class="journey lime-field">
+    <div class="wrap">
+      <div class="journey__head">
+        <div>
+          <p class="kicker">Dari rumah, ke toko, kembali</p>
+          <h2 class="display display--m" style="margin-top:12px; max-width:16ch">Barangnya jalan. Kamu tidak.</h2>
+        </div>
+        <p class="meta" style="max-width:34ch; margin:0">Satu pesanan bergerak dua kali: dijemput dari rumahmu, diproses di toko, lalu diantar kembali. Rel di bawah mengikuti rute itu.</p>
+      </div>
+
+      <div class="route">
+        <svg class="route__svg" viewBox="0 0 1200 260" role="img" aria-label="Rute pesanan: dari rumah, ke toko, kembali ke rumah">
+          <path d="M 70 196 C 300 196 320 66 600 66 C 880 66 900 196 1130 196"
+                fill="none" stroke="#1B60D5" stroke-width="5" stroke-linecap="round" stroke-opacity="0.85"/>
+          <circle cx="70" cy="196" r="15" fill="#10B981"/>
+          <path d="M63 196l5 6 10-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="600" cy="66" r="19" fill="#1B60D5"/>
+          <circle cx="600" cy="66" r="28" fill="#1B60D5" fill-opacity="0.14"/>
+          <path d="M600 50 C 595 62 591 65 578 70 C 591 75 595 78 600 90 C 605 78 609 75 622 70 C 609 65 605 62 600 50 Z" fill="#fff"/>
+          <circle cx="1130" cy="196" r="15" fill="#fff" stroke="#E2E8F0" stroke-width="4"/>
+
+          <!-- rumah di ujung kiri -->
+          <g transform="translate(24,138)">
+            <rect x="0" y="24" width="56" height="46" rx="8" fill="#C7DAF4"/>
+            <rect x="10" y="34" width="36" height="36" rx="6" fill="#FFFFFF"/>
+            <circle cx="40" cy="54" r="3" fill="#1B60D5"/>
+            <ellipse cx="28" cy="72" rx="34" ry="5" fill="#D3EAB8"/>
+          </g>
+          <!-- toko di tengah -->
+          <g transform="translate(686,2)">
+            <image href="assets/brand_header_shop.svg" x="0" y="0" width="150" height="106"/>
+          </g>
+          <!-- rumah di ujung kanan -->
+          <g transform="translate(1084,138)">
+            <rect x="0" y="24" width="56" height="46" rx="8" fill="#C7DAF4"/>
+            <rect x="10" y="34" width="36" height="36" rx="6" fill="#FFFFFF"/>
+            <circle cx="40" cy="54" r="3" fill="#1B60D5"/>
+            <ellipse cx="28" cy="72" rx="34" ry="5" fill="#D3EAB8"/>
+          </g>
+        </svg>
+
+        <div class="route__axis">
+          <div class="route__label">
+            <b>Rumahmu · 14.12</b>
+            Dijemput kurir toko, label dipindai.
+            <div class="route__stage">Tahap 2 dari 5</div>
+          </div>
+          <div class="route__label">
+            <b>QnC Laundry · 14.32</b>
+            Dicuci, dikeringkan, dilipat. Berat aktual dicatat.
+            <div class="route__stage">Tahap 3 dari 5 · berjalan</div>
+          </div>
+          <div class="route__label">
+            <b>Rumahmu · ± 16.30</b>
+            Diantar, lalu PIN 6 digit dan foto bukti.
+            <div class="route__stage">Tahap 4–5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-strip" style="margin-top:26px">
+        <span><b>Kapan saja</b> · Status yang sama bisa kamu buka di aplikasi: siapa yang bertindak, jam berapa, dan apa berikutnya.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="why">
+    <h3>Kenapa komposisi ini</h3>
+    <ul>
+      <li><strong>Rute, bukan kemajuan.</strong> Bentuknya menjelaskan hal yang tidak bisa dijelaskan rel: barang bergerak dua kali dan kembali ke titik awal. Ini juga alasan bisnisnya (antar-jemput), bukan hiasan.</li>
+      <li><strong>Objek nyata di jalur.</strong> Toko memakai artwork yang sudah ada; rumah digambar dengan bentuk yang sama.</li>
+      <li><strong>Di 390 px bentuknya berubah.</strong> Kurva tetap satu baris tetapi lebih sempit, dan keterangan menjadi tiga kolom kecil. Kurva vertikal akan menyerupai timeline biasa, jadi tidak dipakai.</li>
+      <li>Risiko: kurva sulit dibaca sebagai urutan tanpa label tahap. Karena itu setiap titik membawa “tahap n dari 5”.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================================
+     J4 — Dua sisi: one rail, two vocabularies
+     ====================================================================== -->
+<section class="variant" id="j4" data-name="J4 Dua sisi" hidden>
+  <div class="journey" style="background:var(--wash-end)">
+    <div class="wrap">
+      <div class="journey__head">
+        <div>
+          <p class="kicker">Satu pesanan, dua sudut</p>
+          <h2 class="display display--m" style="margin-top:12px; max-width:20ch">Yang kamu lihat, dan yang dikerjakan toko.</h2>
+        </div>
+        <p class="meta" style="max-width:34ch; margin:0">Kata-katanya berbeda di tiap sisi. Pesanannya satu, dan relnya satu.</p>
+      </div>
+
+      <div class="sides__lbl">
+        <span><span class="dot" style="background:var(--blue)"></span> Yang kamu lihat</span>
+        <span><span class="dot" style="background:var(--green)"></span> Yang terjadi di toko</span>
+      </div>
+
+      <div class="rail" role="list" aria-label="Tahap pesanan dari dua sisi">
+        <div class="stop" role="listitem">
+          <div class="node node--done"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p class="stop__name">Pesanan dibuat</p>
+          <p class="stop__time tnum">14.02</p>
+        </div>
+        <div class="stop" role="listitem">
+          <div class="node node--done"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p class="stop__name">Dijemput</p>
+          <p class="stop__time tnum">14.12 · Joko</p>
+        </div>
+        <div class="stop" role="listitem">
+          <div class="node node--now"><img src="assets/brand_star.svg" alt=""></div>
+          <p class="stop__name stop__name--now">Diproses</p>
+          <p class="stop__time tnum">14.32</p>
+          <span class="stop__now">KINI</span>
+        </div>
+        <div class="stop" role="listitem">
+          <div class="node"></div>
+          <p class="stop__name" style="color:var(--ink-3)">Diantar</p>
+          <p class="stop__time">± 16.30</p>
+        </div>
+        <div class="stop" role="listitem">
+          <div class="node"></div>
+          <p class="stop__name" style="color:var(--ink-3)">Selesai</p>
+          <p class="stop__time">PIN 6 digit</p>
+        </div>
+      </div>
+
+      <div class="sides">
+        <div class="sides__col"><b>Pesanan masuk</b>Toko menerima dan menyiapkan kurir</div>
+        <div class="sides__col"><b>Label dipindai</b>Kurir memotret cucian di pintu</div>
+        <div class="sides__col"><b>Ditimbang 6,2 kg</b>Cuci, kering, lipat, setrika</div>
+        <div class="sides__col"><b>Diserahkan ke kurir</b>Struk toko tercatat</div>
+        <div class="sides__col"><b>PIN diverifikasi</b>Foto bukti antar tersimpan</div>
+      </div>
+
+      <div class="sides-mobile">
+        <div class="note-strip" style="margin-top:0; display:block">
+          <div style="display:flex; gap:10px; align-items:baseline"><span class="dot" style="background:var(--blue); flex:none"></span><span><b>Kamu lihat:</b> Diproses · 14.32</span></div>
+          <div style="display:flex; gap:10px; align-items:baseline; margin-top:6px"><span class="dot" style="background:var(--green); flex:none"></span><span><b>Toko kerjakan:</b> ditimbang 6,2 kg, cuci, kering, lipat</span></div>
+        </div>
+      </div>
+
+      <div class="note-strip">
+        <span><b>Berat aktual 6,2 kg</b> · Total akhir Rp43.400, sama dengan perkiraan saat pesanan dibuat.</span>
+        <span class="pin">Riwayat tersimpan</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="why">
+    <h3>Kenapa komposisi ini</h3>
+    <ul>
+      <li><strong>Kepercayaan lewat kedalaman.</strong> Menunjukkan sisi toko membuktikan ada sistem di balik status: ditimbang, dicuci, diserahkan. Ini yang membedakan LagiButuh dari chat WhatsApp.</li>
+      <li><strong>Kata yang dipakai dua sisi itu nyata.</strong> “Diterima Mitra”, “Dijemput”, “Diproses”, “Siap Diantar”, “Selesai” berasal dari `status_maps.dart`; label toko memakai bahasa yang sama tanpa nomor status.</li>
+      <li><strong>Di 390 px dua baris label tidak muat.</strong> Karena itu ponsel menampilkan satu strip “kamu lihat / toko kerjakan” untuk tahap berjalan. Tidak ada label yang terpotong.</li>
+      <li>Risiko: terlalu banyak teks untuk pembaca cepat. Paling kuat jika dipakai sebagai blok “kepercayaan”, bukan pengganti rel utama.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<script src="study.js"></script>
+</body>
+</html>

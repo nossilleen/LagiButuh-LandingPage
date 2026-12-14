@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satu Pintu — design explorations</title>
+<link rel="stylesheet" href="satu-pintu.css">
+<style>
+  .card { display: grid; grid-template-columns: 92px minmax(0,1fr) auto; gap: 22px; align-items: start; padding: 26px 0; border-bottom: 1px solid var(--blue-border); text-decoration: none; color: inherit; }
+  .card:hover .card__title { color: var(--blue); }
+  .card__n { font-size: 13px; font-weight: 800; color: var(--ink-3); padding-top: 4px; letter-spacing: 0.06em; }
+  .card__title { margin: 0; font-size: clamp(22px,2.6vw,30px); font-weight: 800; letter-spacing: -0.03em; transition: color 120ms; }
+  .card__desc { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); max-width: 62ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .tag { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--blue-border); color: var(--ink-2); }
+  .card__go { font-size: 13px; font-weight: 700; color: var(--blue); padding-top: 6px; white-space: nowrap; }
+  @media (max-width: 720px) {
+    .card { grid-template-columns: 40px minmax(0,1fr); }
+    .card__go { display: none; }
+  }
+</style>
+</head>
+<body data-w="full">
+<main class="canvas" style="max-width:1000px; background:#fff; min-height:100vh">
+  <div style="padding:clamp(28px,5vw,56px) clamp(20px,5vw,56px)">
+    <div style="display:flex; align-items:center; gap:10px">
+      <img src="assets/brand_star.svg" width="22" height="22" alt="">
+      <span style="font-weight:800; letter-spacing:-0.02em">LagiButuh</span>
+      <span class="pill pill--line" style="margin-left:6px">Studi desain</span>
+    </div>
+
+    <h1 class="display" style="margin-top:clamp(22px,4vw,44px); font-size:clamp(34px,5.5vw,64px)">Satu Pintu.<br>Tiga ekspresi.</h1>
+    <p class="lead" style="max-width:58ch">Tiga bagian terpenting dari arah ini diuji terpisah sebelum satu halaman penuh dibangun. Setiap studi berisi beberapa komposisi yang benar-benar berbeda, bukan variasi warna atau jarak.</p>
+    <p class="small" style="margin-top:18px">Prototipe statis. Token warna, radius, dan tipografi disalin dari <code>lib/core/theme</code>. Aset dari <code>assets/icons</code>. Data dari katalog Batam dan <code>status_maps.dart</code>.</p>
+
+    <div style="margin-top:clamp(24px,4vw,40px)">
+      <a class="card" href="hero.html">
+        <div class="card__n">01</div>
+        <div>
+          <h2 class="card__title">Hero</h2>
+          <p class="card__desc">Empat komposisi pembuka, masing-masing dengan kalimat sendiri: adegan pintu, papan harga, rak objek, dan kartu pesanan. Ditutup dengan studi enam headline.</p>
+          <div class="tags"><span class="tag">Pintu</span><span class="tag">Harga</span><span class="tag">Rak</span><span class="tag">Pesanan</span><span class="tag">6 headline</span></div>
+        </div>
+        <div class="card__go">Buka →</div>
+      </a>
+
+      <a class="card" href="journey.html">
+        <div class="card__n">02</div>
+        <div>
+          <h2 class="card__title">Order journey</h2>
+          <p class="card__desc">Rel produk diperlebar, catatan waktu, rute yang digambar, dan satu rel dengan dua bahasa: yang kamu lihat dan yang dikerjakan toko.</p>
+          <div class="tags"><span class="tag">Rel</span><span class="tag">Catatan waktu</span><span class="tag">Rute</span><span class="tag">Dua sisi</span></div>
+        </div>
+        <div class="card__go">Buka →</div>
+      </a>
+
+      <a class="card" href="proof.html">
+        <div class="card__n">03</div>
+        <div>
+          <h2 class="card__title">Bukti &amp; kepastian</h2>
+          <p class="card__desc">Struk sebagai bintang, dua serah-terima, tiga klaim dengan bendanya, dan album empat rekaman pesanan.</p>
+          <div class="tags"><span class="tag">Struk</span><span class="tag">Serah terima</span><span class="tag">Tiga jaminan</span><span class="tag">Album</span></div>
+        </div>
+        <div class="card__go">Buka →</div>
+      </a>
+    </div>
+
+    <div style="margin-top:clamp(28px,4vw,44px); background:var(--bg); border-radius:var(--r-lg); padding:20px 22px">
+      <p class="kicker">Cara memeriksa</p>
+      <p class="meta" style="margin:10px 0 0; max-width:66ch">Tiap halaman punya tombol <b>Varian</b> dan <b>Lebar</b> di bilah atas. Lebar “390 px” dan “834 px” meniru ponsel dan tablet tanpa membuka perangkat. Setiap varian diikuti catatan alasan, termasuk risiko dan bagian yang belum diputuskan.</p>
+      <p class="meta" style="margin:8px 0 0">Bacaan lengkap ada di <a href="NOTES.md">NOTES.md</a> (rekomendasi, keputusan, dan yang belum terbukti).</p>
+    </div>
+
+    <p class="small" style="margin-top:26px">Tidak ada berkas di <code>mobile app/</code> yang diubah. Folder ini berdiri sendiri dan bisa dihapus tanpa memengaruhi aplikasi.</p>
+  </div>
+</main>
+</body>
+</html>

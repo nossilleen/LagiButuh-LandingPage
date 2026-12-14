@@ -1,0 +1,982 @@
+/* ==========================================================================
+   LagiButuh — website exploration v2 "Pintu"
+   Three bands: hero (H1), journey (J1), proof (P1).
+   Website-only tokens. The app is not changed.
+   No gradients anywhere. Solid fields, layered shapes, overlap.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/PlusJakartaSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/PlusJakartaSans-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/PlusJakartaSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/PlusJakartaSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/PlusJakartaSans-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --blue: #1b60d5;
+  --deep: #11358b;
+  --green: #74d426;
+  --green-dark: #3f8f0f;
+  --green-soft: #d8f3b8;
+  --warm: #fbf8f2;
+  --warm-deep: #f1ead9;
+  --line: #e4ded1;
+  --ink: #0f172a;
+  --ink-2: #3d4a5c;
+  --tint: #e9f0ff;
+  --mist: #dce7ff;
+  --paper-blue: #eaf3ff;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--warm);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+svg { display: block; }
+a { color: inherit; }
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* --------------------------------------------------------------------------
+   Shared band furniture
+   -------------------------------------------------------------------------- */
+
+.band {
+  position: relative;
+  overflow: hidden;
+  background: var(--blue);
+  color: var(--warm);
+  isolation: isolate;
+}
+.band--paper {
+  background: var(--warm);
+  color: var(--ink);
+}
+
+.band__inner {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(20px, 3.2vw, 44px) clamp(20px, 4vw, 64px);
+  z-index: 2;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mist);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.eyebrow--ink { color: var(--ink-2); }
+
+.rule {
+  border: 0;
+  border-top: 1px solid rgba(251, 248, 242, 0.22);
+  margin: 0;
+}
+.rule--ink { border-top-color: var(--line); }
+
+/* Buttons: the primary action is warm white on blue, blue on paper.
+   Green never fills a button. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--warm);
+  color: var(--deep);
+}
+.btn:hover { background: #fff; }
+.btn:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+.btn--blue { background: var(--blue); color: var(--warm); }
+.btn--blue:hover { background: var(--deep); }
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+  color: var(--warm);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(251, 248, 242, 0.42);
+}
+.link:hover { border-bottom-color: var(--warm); }
+.link:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+
+.micro {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   HERO — "Pintu"
+   The doorway is drawn as a deep-blue double arch so the white headline can
+   cross it without losing contrast. Warm-white objects stand on the step.
+   ========================================================================== */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(18px, 2.4vw, 30px) clamp(20px, 4vw, 64px);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--warm);
+  text-decoration: none;
+}
+.brand img { width: 22px; height: 22px; }
+.nav__links {
+  display: flex;
+  gap: 30px;
+  margin-left: auto;
+  margin-right: 34px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mist);
+}
+.nav__links a { text-decoration: none; }
+.nav__links a:hover { color: var(--warm); }
+.nav .btn { min-height: 46px; padding: 0 20px; font-size: 14px; }
+
+.hero__body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(10px, 2vw, 26px) clamp(20px, 4vw, 64px) clamp(28px, 4vw, 52px);
+  min-height: 0;
+}
+
+.hero__title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(58px, 12vw, 176px);
+  line-height: 0.91;
+  letter-spacing: -0.045em;
+  color: var(--warm);
+  max-width: 15ch;
+}
+.hero__title span { display: block; }
+.hero__title em {
+  font-style: normal;
+  color: var(--green);
+}
+.hero__title .pintu {
+  display: inline-block;
+  position: relative;
+}
+
+/* The doorstep looms behind the last line, cropped by the right edge. */
+.hero__scene {
+  position: absolute;
+  z-index: 0;
+  right: -20px;
+  bottom: 0;
+  width: clamp(380px, 46vw, 660px);
+  height: auto;
+  pointer-events: none;
+}
+.hero__scene svg { width: 100%; height: auto; }
+.scene-mob { display: none; }
+
+.hero__foot {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin-top: clamp(28px, 5vw, 56px);
+}
+.hero__copy {
+  margin: 0;
+  font-size: clamp(15px, 1.35vw, 18px);
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--mist);
+  max-width: 31ch;
+}
+.hero__copy b { color: var(--warm); font-weight: 700; }
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 18px;
+}
+.hero__meta {
+  margin: 0 0 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--mist);
+}
+
+/* Mobile hint only shown at small width. */
+.hero__swipe { display: none; }
+
+/* ==========================================================================
+   JOURNEY — "Rel"
+   One rail, five stops. At Diproses the laundry bag stands on the rail and
+   takes the node's place. On a phone the rail turns into a vertical spine.
+   ========================================================================== */
+
+.journey {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: clamp(36px, 5vw, 64px);
+}
+.journey > .band__inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.journey__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.journey__title {
+  margin: 16px 0 0;
+  font-size: clamp(40px, 5.6vw, 76px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  max-width: 12ch;
+}
+.journey__title em { font-style: normal; color: var(--green); }
+
+.journey__order {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 6px;
+}
+.journey__order .code {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--mist);
+}
+.journey__order .sum {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--warm);
+}
+.journey__order .sum small {
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mist);
+  margin-left: 8px;
+}
+
+.rail {
+  position: relative;
+  height: 340px;
+  margin-top: clamp(40px, 5vw, 76px);
+}
+.rail__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 148px;
+  height: 8px;
+  background: rgba(251, 248, 242, 0.3);
+}
+.rail__done {
+  position: absolute;
+  left: 0;
+  top: 148px;
+  height: 8px;
+  background: var(--green);
+  width: 50%;
+}
+.rail__stops {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stop { position: relative; }
+
+.stop__time {
+  position: absolute;
+  top: 92px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--mist);
+}
+.stop__node {
+  position: absolute;
+  top: 134px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid rgba(251, 248, 242, 0.55);
+  background: var(--blue);
+  display: grid;
+  place-items: center;
+}
+.stop--done .stop__node {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--deep);
+}
+.stop--now .stop__node {
+  width: 40px;
+  height: 40px;
+  top: 129px;
+  background: var(--warm);
+  border-color: var(--warm);
+}
+.stop--now .stop__node img { width: 18px; height: 18px; }
+.stop__check { width: 15px; height: 15px; stroke: var(--deep); stroke-width: 3; fill: none; }
+
+.stop__name {
+  position: absolute;
+  top: 182px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--warm);
+}
+.stop--future .stop__name { color: var(--mist); font-weight: 600; }
+.stop__note {
+  position: absolute;
+  top: 205px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--mist);
+  opacity: 0.9;
+}
+
+/* The bag stands on the rail at Diproses and replaces the node. */
+.stop__bag {
+  position: absolute;
+  left: 50%;
+  bottom: 162px;
+  transform: translateX(-50%);
+  width: 210px;
+  pointer-events: none;
+}
+.stop__bag svg { width: 100%; height: auto; }
+.stop__bagtime {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 300px;
+  background: var(--green);
+  color: var(--deep);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.journey__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(251, 248, 242, 0.22);
+  padding-top: 22px;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+.journey__foot p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mist);
+  max-width: 46ch;
+}
+.journey__foot b { color: var(--warm); }
+.journey__pin {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+.journey__pin b {
+  font-size: 26px;
+  letter-spacing: 0.1em;
+  color: var(--warm);
+}
+
+/* Vertical spine (mobile). Hidden on desktop. */
+.rail-m { display: none; }
+
+/* ==========================================================================
+   PROOF — "Struk"
+   A paper receipt on a deep-blue offset block, a green LUNAS stamp crossing
+   its corner, and a small proof print tucked under the paper edge.
+   ========================================================================== */
+
+.proof { min-height: 100vh; display: flex; align-items: center; }
+.proof__inner { width: 100%; }
+
+.proof__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(30px, 6vw, 90px);
+  align-items: center;
+}
+
+.proof__title {
+  margin: 18px 0 0;
+  font-size: clamp(42px, 5.4vw, 80px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  max-width: 11ch;
+}
+.proof__title em { font-style: normal; color: var(--green); }
+
+.proof__copy {
+  margin: 26px 0 0;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.6;
+  color: var(--mist);
+  max-width: 38ch;
+}
+.proof__copy b { color: var(--warm); font-weight: 700; }
+
+.proof__facts {
+  display: flex;
+  gap: 40px;
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(251, 248, 242, 0.22);
+  flex-wrap: wrap;
+}
+.fact { display: flex; flex-direction: column; gap: 2px; }
+.fact span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+.fact b {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--warm);
+}
+.fact b small { font-size: 0.5em; letter-spacing: 0; }
+
+/* Receipt stack. No shadow: one solid offset block does the depth. */
+.slipwrap {
+  position: relative;
+  justify-self: end;
+  width: min(410px, 100%);
+  margin-right: clamp(0px, 2vw, 28px);
+}
+.slip {
+  position: relative;
+  z-index: 2;
+  background: var(--warm);
+  color: var(--ink);
+  padding: 26px 26px 22px;
+  transform: rotate(5deg);
+  border-radius: 4px;
+  box-shadow: 16px 16px 0 var(--deep);
+}
+.slip__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+}
+.slip__top b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.slip__top b img { width: 16px; height: 16px; }
+.slip__top span {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #7b8798;
+}
+.slip__store {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 16px 0 0;
+  line-height: 1.2;
+}
+.slip__meta {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #6b7789;
+}
+.slip__items { margin-top: 14px; }
+.slip__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 0;
+  font-size: 13px;
+}
+.slip__row .l { color: var(--ink-2); }
+.slip__row .r { font-weight: 700; white-space: nowrap; }
+.slip__row .sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #7b8798;
+}
+.slip__total {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--ink);
+}
+.slip__total span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  padding-bottom: 6px;
+}
+.slip__total b {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  color: var(--blue);
+}
+.slip__pin {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.slip__pin span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #7b8798;
+}
+.slip__pin b {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.stamp {
+  position: absolute;
+  z-index: 3;
+  top: -44px;
+  right: -26px;
+  transform: rotate(-9deg);
+  background: var(--green);
+  color: var(--deep);
+  border-radius: 8px;
+  padding: 10px 14px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.stamp b {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.stamp span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.photo {
+  position: absolute;
+  z-index: 1;
+  left: -46px;
+  bottom: -44px;
+  width: 132px;
+  padding: 7px 7px 22px;
+  background: #fff;
+  color: var(--ink-2);
+  transform: rotate(-8deg);
+  border-radius: 2px;
+}
+.photo svg { width: 100%; height: auto; background: var(--green-soft); }
+.photo em {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  text-align: center;
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Mobile-only caption under the receipt. */
+.slip-caption { display: none; }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .nav__links { display: none; }
+  .hero__title { max-width: 12ch; }
+  .stop__bag { width: 170px; bottom: 166px; }
+  .stop__bagtime { bottom: 264px; }
+  .photo { left: -32px; bottom: -38px; width: 116px; }
+}
+
+/* Phone: each band gets its own composition, not a scale-down. */
+@media (max-width: 720px) {
+  .band__inner { padding: 24px 20px 28px; }
+
+  /* ---- Hero ---- */
+  .nav { padding: 18px 20px 6px; }
+  .nav .btn { min-height: 44px; padding: 0 16px; font-size: 13px; border-radius: 9px; }
+  .brand { font-size: 17px; }
+  .brand img { width: 20px; height: 20px; }
+
+  .hero { min-height: 0; }
+  .hero__body {
+    padding: 14px 20px 0;
+    justify-content: flex-start;
+  }
+  .eyebrow { order: 0; }
+  .hero__title { order: 1; }
+  .hero__foot { order: 2; }
+  .hero__scene { order: 3; }
+  .hero__title {
+    font-size: clamp(52px, 16vw, 74px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-top: 18px;
+    max-width: none;
+  }
+  .hero__copy {
+    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    max-width: 30ch;
+  }
+  .hero__foot {
+    display: block;
+    margin-top: 0;
+  }
+  .hero__actions { margin-top: 22px; align-items: stretch; flex-direction: column; gap: 4px; }
+  .hero__actions .btn { width: 100%; }
+  .hero__actions .link { justify-content: center; min-height: 48px; border-bottom: 0; }
+  .hero__meta { display: none; }
+
+  /* The doorway becomes a low, wide arch cropped by the bottom edge.
+     It rises behind the button, so the two layers meet. */
+  .hero__scene {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: calc(100% + 40px);
+    height: 250px;
+    margin: 12px -20px 0;
+    z-index: 1;
+  }
+  .hero__scene svg { width: 100%; height: 100%; }
+  .scene-desk { display: none; }
+  .scene-mob { display: block; }
+  .hero__body > .hero__scene { align-self: stretch; }
+  .mstop--shift .mstop__note { max-width: 120px; }
+
+  /* ---- Journey ---- */
+  .journey { min-height: 0; padding-bottom: 28px; }
+  .journey__foot { margin-top: 34px; }
+  .journey__head { display: block; }
+  .journey__title { font-size: 40px; margin-top: 12px; }
+  .journey__order {
+    text-align: left;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 18px;
+    padding-bottom: 0;
+  }
+  .journey__order .sum { font-size: 24px; }
+  .journey__order .sum small { font-size: 10px; }
+  .rail { display: none; }
+
+  .rail-m {
+    display: block;
+    position: relative;
+    margin: 28px 0 0;
+    padding: 0 0 0 0;
+    list-style: none;
+  }
+  .rail-m::before {
+    content: "";
+    position: absolute;
+    left: 71px;
+    top: 10px;
+    bottom: 26px;
+    width: 4px;
+    background: rgba(251, 248, 242, 0.28);
+  }
+  .rail-m__done {
+    position: absolute;
+    left: 71px;
+    top: 10px;
+    width: 4px;
+    height: 54%;
+    background: var(--green);
+  }
+  .mstop {
+    position: relative;
+    display: grid;
+    grid-template-columns: 58px 26px minmax(0, 1fr);
+    align-items: start;
+    column-gap: 8px;
+    min-height: 74px;
+    padding-right: 4px;
+  }
+  .mstop time {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--mist);
+    padding-top: 2px;
+    text-align: right;
+  }
+  .mnode {
+    position: relative;
+    z-index: 2;
+    width: 20px;
+    height: 20px;
+    margin-left: 1px;
+    border-radius: 50%;
+    border: 3px solid rgba(251, 248, 242, 0.5);
+    background: var(--blue);
+  }
+  .mstop--done .mnode { background: var(--green); border-color: var(--green); }
+  .mstop--now .mnode {
+    width: 30px;
+    height: 30px;
+    margin-left: -4px;
+    margin-top: -4px;
+    background: var(--warm);
+    border-color: var(--warm);
+    display: grid;
+    place-items: center;
+  }
+  .mstop--now .mnode img { width: 14px; height: 14px; }
+  .mstop__name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--warm);
+    line-height: 1.2;
+    padding-top: 1px;
+  }
+  .mstop--future .mstop__name { color: var(--mist); font-weight: 600; }
+  .mstop__note {
+    display: block;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--mist);
+    margin-top: 3px;
+    max-width: 200px;
+  }
+  .mstop__now {
+    display: inline-block;
+    margin-top: 5px;
+    background: var(--green);
+    color: var(--deep);
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+  .mstop__bag {
+    position: absolute;
+    right: -32px;
+    top: -8px;
+    width: 108px;
+    z-index: 1;
+  }
+  .mstop__bag svg { width: 100%; height: auto; }
+
+  .journey__foot {
+    display: block;
+    padding-top: 18px;
+    margin-top: 34px;
+  }
+  .journey__foot p { font-size: 13px; max-width: 32ch; }
+  .journey__pin { margin-top: 14px; gap: 10px; }
+  .journey__pin b { font-size: 22px; }
+
+  /* ---- Proof ---- */
+  .proof { display: block; min-height: 0; }
+  .proof__grid { display: block; }
+  .proof__title { font-size: 40px; margin-top: 12px; max-width: 9ch; }
+  .proof__copy { margin-top: 16px; font-size: 14.5px; max-width: 34ch; }
+  .proof__facts { margin-top: 22px; gap: 24px; padding-top: 16px; }
+  .fact b { font-size: 20px; }
+
+  .slipwrap {
+    width: 100%;
+    margin: 34px 0 0 6px;
+    max-width: 340px;
+  }
+  .slip { padding: 20px 18px 16px; transform: rotate(2deg); box-shadow: 10px 10px 0 var(--deep); }
+  .slip__store { font-size: 15px; }
+  .slip__total b { font-size: 33px; }
+  .slip__pin b { font-size: 20px; }
+  .slip__row { font-size: 12px; }
+  .stamp { top: -34px; right: -10px; padding: 8px 11px; }
+  .stamp b { font-size: 16px; }
+  .stamp span { font-size: 7px; }
+  .photo {
+    left: -18px;
+    bottom: -34px;
+    width: 104px;
+    padding: 5px 5px 18px;
+  }
+  .slip-caption {
+    display: block;
+    margin: 44px 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--mist);
+    max-width: 30ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

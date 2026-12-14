@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero studies — Satu Pintu</title>
+<link rel="stylesheet" href="satu-pintu.css">
+</head>
+<body data-w="full">
+
+<div class="exam">
+  <strong>Hero · 4 komposisi</strong>
+  <div class="group" data-tabs><span class="lbl">Varian</span></div>
+  <div class="group" data-widths><span class="lbl">Lebar</span></div>
+  <span class="spacer"></span>
+  <a href="index.html">← Semua studi</a>
+</div>
+
+<!-- Reusable flat artwork, same construction as the app: flat fills, one
+     darker tint, flat ground shadow, no outline. -->
+<div class="canvas">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gallon" viewBox="0 0 160 200">
+    <ellipse cx="80" cy="188" rx="46" ry="8" fill="#D3EAB8"/>
+    <rect x="28" y="52" width="104" height="132" rx="20" fill="#A9C6EF"/>
+    <path d="M52 54 L108 54 L98 26 L62 26 Z" fill="#A9C6EF"/>
+    <rect x="60" y="12" width="40" height="26" rx="6" fill="#1B60D5"/>
+    <rect x="40" y="84" width="80" height="58" rx="9" fill="#FFFFFF" fill-opacity="0.84"/>
+    <path d="M80 92 C 94 110 99 118 99 127 C 99 137 90 143 80 143 C 70 143 61 137 61 127 C 61 118 66 110 80 92 Z" fill="#1B60D5" fill-opacity="0.9"/>
+  </symbol>
+
+  <symbol id="basket" viewBox="0 0 220 160">
+    <ellipse cx="112" cy="150" rx="62" ry="8" fill="#D3EAB8"/>
+    <rect x="74" y="42" width="58" height="52" rx="9" fill="#E4EDF9"/>
+    <path d="M76 62 H130" stroke="#0F172A" stroke-opacity="0.18" stroke-width="2"/>
+    <rect x="110" y="50" width="46" height="50" rx="9" fill="#E4EDF9"/>
+    <path d="M112 70 H154" stroke="#0F172A" stroke-opacity="0.18" stroke-width="2"/>
+    <path d="M44 96 H176 L162 143 H58 Z" fill="#BFE29A"/>
+    <rect x="34" y="82" width="152" height="24" rx="10" fill="#BFE29A"/>
+    <path d="M86 108 L80 138 M112 108 L108 138 M138 108 L136 138" stroke="#D3EAB8" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="scene" viewBox="0 0 560 440">
+    <ellipse cx="300" cy="402" rx="248" ry="30" fill="#E6F5D6"/>
+    <rect x="216" y="54" width="176" height="324" rx="84" fill="#C7DAF4"/>
+    <rect x="228" y="68" width="152" height="310" rx="72" fill="#FFFFFF"/>
+    <path d="M246 300 H362" stroke="#EEF4FB" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="356" cy="252" r="6" fill="#1B60D5"/>
+    <rect x="196" y="368" width="216" height="18" rx="7" fill="#D3EAB8"/>
+    <rect x="214" y="346" width="196" height="30" rx="8" fill="#CBE9AC"/>
+    <path d="M232 355 H392" stroke="#D3EAB8" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="115" cy="362" rx="46" ry="8" fill="#D3EAB8"/>
+    <rect x="70" y="236" width="90" height="116" rx="18" fill="#A9C6EF"/>
+    <path d="M92 238 L138 238 L130 212 L100 212 Z" fill="#A9C6EF"/>
+    <rect x="100" y="196" width="30" height="20" rx="5" fill="#1B60D5"/>
+    <rect x="82" y="264" width="66" height="46" rx="8" fill="#FFFFFF" fill-opacity="0.84"/>
+    <path d="M115 272 C 124 284 127 289 127 294 C 127 300 122 303 115 303 C 108 303 103 300 103 294 C 103 289 106 284 115 272 Z" fill="#1B60D5" fill-opacity="0.9"/>
+    <ellipse cx="492" cy="378" rx="50" ry="9" fill="#D3EAB8"/>
+    <rect x="464" y="300" width="44" height="34" rx="8" fill="#E4EDF9"/>
+    <path d="M466 316 H506" stroke="#0F172A" stroke-opacity="0.18" stroke-width="2"/>
+    <rect x="486" y="308" width="38" height="32" rx="8" fill="#E4EDF9"/>
+    <path d="M488 322 H522" stroke="#0F172A" stroke-opacity="0.18" stroke-width="2"/>
+    <path d="M444 340 H544 L532 376 H456 Z" fill="#BFE29A"/>
+    <rect x="436" y="328" width="116" height="20" rx="9" fill="#BFE29A"/>
+    <path d="M466 350 L462 370 M494 350 L492 370 M522 350 L520 370" stroke="#D3EAB8" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="304" cy="352" rx="32" ry="6" fill="#D3EAB8"/>
+    <rect x="268" y="300" width="72" height="52" rx="8" fill="#F6E7CE"/>
+    <rect x="297" y="300" width="15" height="52" fill="#E2CDA6"/>
+    <path d="M268 326 H340" stroke="#0F172A" stroke-opacity="0.18" stroke-width="2"/>
+    <path d="M305 22 C 296 50 292 54 264 63 C 292 72 296 76 305 104 C 314 76 318 72 346 63 C 318 54 314 50 305 22 Z" fill="#9BE22D"/>
+  </symbol>
+</svg>
+
+<!-- ======================================================================
+     H1 — Pintu: the doorstep composition
+     ====================================================================== -->
+<section class="variant" id="h1" data-name="H1 Pintu">
+  <div class="hero lime-field">
+    <div class="topline">
+      <div class="wordmark"><img src="assets/brand_star.svg" alt="">LagiButuh</div>
+      <nav class="topnav">
+        <a href="#h1">Laundry</a>
+        <a href="#h1">Depot air</a>
+        <a class="enter" href="#h1">Masuk</a>
+      </nav>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="kicker">Batam · Laundry · Depot air</p>
+        <h1 class="display" style="margin-top:14px">Pintu rumahmu<br>jadi tempat<br>barang datang.</h1>
+        <p class="lead">Laundry dan galon dari usaha di sekitar Batam. Harga terlihat sebelum bayar, jadwal jemput kamu pilih sendiri, dan setiap serah-terima punya bukti.</p>
+        <div class="actions">
+          <a class="btn btn--lg" href="#h1">Lihat layanan di sekitar saya</a>
+          <a class="btn btn--quiet" href="#h1">Punya usaha? Buka toko</a>
+        </div>
+        <div class="hero__facts">
+          <span><b>26</b> usaha di Batam</span>
+          <span>Harga dari merchant</span>
+          <span>QRIS · VA · COD</span>
+          <span>Lacak sampai selesai</span>
+        </div>
+      </div>
+      <div class="hero__scene">
+        <svg viewBox="0 0 560 440" role="img" aria-label="Ilustrasi: galon, cucian, dan paket menunggu di depan pintu rumah"><use href="#scene"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="why">
+    <h3>Kenapa komposisi ini</h3>
+    <ul>
+      <li><strong>Kalimatnya benda, bukan janji.</strong> “Pintu rumahmu jadi tempat barang datang” menjawab “apa ini” tanpa kata “platform”, “solusi”, atau “terhubung”.</li>
+      <li><strong>Adegannya sudah ada di produk.</strong> Komposisi pintu, galon, keranjang, dan paket adalah adegan welcome di aplikasi, digambar ulang untuk layar lebar. Tidak ada ilustrasi baru yang diciptakan untuk iklan.</li>
+      <li><strong>Satu aksi utama.</strong> Tombol biru menamai tujuan sebenarnya: katalog tamu. Tombol kedua hanya tautan, untuk pemilik usaha.</li>
+      <li><strong>Warna dibagi menurut peran.</strong> Lime adalah kanvas (seperti home pelanggan), biru adalah aksi. Tidak ada warna ketiga di layar pertama.</li>
+      <li>Yang belum diputuskan: apakah angka “26” boleh dipakai publik sebelum katalog dibekukan. Angka ini berasal dari seed katalog Batam.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================================
+     H2 — Harga: the price board composition
+     ====================================================================== -->
+<section class="variant" id="h2" data-name="H2 Harga" hidden>
+  <div class="hero lime-flat">
+    <div class="topline">
+      <div class="wordmark"><img src="assets/brand_star.svg" alt="">LagiButuh</div>
+      <nav class="topnav">
+        <a href="#h2">Laundry</a>
+        <a href="#h2">Depot air</a>
+        <a class="enter" href="#h2">Masuk</a>
+      </nav>
+    </div>
+
+    <div class="wrap" style="padding-top:clamp(24px,4vw,52px); padding-bottom:clamp(30px,5vw,60px)">
+      <div style="display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr); gap:clamp(20px,4vw,48px); align-items:start" class="h2grid">
+        <div>
+          <p class="kicker">Harga dulu, bayar kemudian</p>
+          <h1 class="display" style="margin-top:16px">Tahu harganya<br>sebelum<br>dipesan.</h1>
+          <p class="lead" style="color:#25406b">Tarif per kilo dan per galon tampil di katalog. Kamu tidak perlu bertanya lewat chat untuk tahu angkanya, dan tidak ada biaya yang muncul di akhir.</p>
+          <div class="actions">
+            <a class="btn btn--lg" href="#h2">Lihat layanan di sekitar saya</a>
+          </div>
+        </div>
+        <div>
+          <p class="kicker" style="margin-bottom:14px">Isi katalog</p>
+          <div class="board" style="margin-top:0; border-top-width:1.5px">
+            <div class="board__row" style="grid-template-columns:minmax(0,1fr) auto">
+              <span class="name">Laundry</span><span class="price">19 usaha</span>
+            </div>
+            <div class="board__row" style="grid-template-columns:minmax(0,1fr) auto">
+              <span class="name">Depot air</span><span class="price">7 usaha</span>
+            </div>
+            <div class="board__row" style="grid-template-columns:minmax(0,1fr) auto">
+              <span class="name">Layanan</span><span class="price">83</span>
+            </div>
+          </div>
+          <p class="small" style="margin-top:14px">Katalog Batam, Desember 2026. Tiap usaha menetapkan tarifnya sendiri.</p>
+        </div>
+      </div>
+
+      <div class="board" style="margin-top:clamp(30px,4vw,46px)">
+        <div class="board__row">
+          <span class="name">Cuci Kering Lipat <span class="src">· QnC Laundry NBL Baloi, Baloi Permai</span></span>
+          <span class="price tnum">Rp7.000</span><span class="unit">/kg</span>
+        </div>
+        <div class="board__row">
+          <span class="name">Cuci Kering Setrika <span class="src">· 88Laundry, Batu Aji</span></span>
+          <span class="price tnum">Rp8.000</span><span class="unit">/kg</span>
+        </div>
+        <div class="board__row">
+          <span class="name">Isi ulang galon 19 L <span class="src">· depot air, Tiban Indah</span></span>
+          <span class="price tnum">Rp8.000–11.000</span><span class="unit">/galon</span>
+        </div>
+        <div class="board__row" style="border-bottom:0">
+          <span class="name">Dry clean kemeja <span class="src">· QnC Laundry NBL Baloi</span></span>
+          <span class="price tnum">Rp28.000</span><span class="unit">/pcs</span>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:10px">
+        <p class="small" style="max-width:56ch">Harga laundry adalah tarif resmi yang dipublikasikan usaha. Harga galon masih indikatif pasar Batam; depot mengonfirmasi saat pesanan diterima.</p>
+        <p class="small">Ongkir ditampilkan sebelum bayar.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="why">
+    <h3>Kenapa komposisi ini</h3>
+    <ul>
+      <li><strong>Tidak ada ilustrasi sama sekali.</strong> Identitas dibawa oleh tipe besar di atas bidang lime dan satu tabel harga bergaris rambut. Ini menguji klaim design brief: layar dengan tipe bagus dan ruang cukup sudah terasa seperti LagiButuh.</li>
+      <li><strong>Harga sebagai bukti, bukan hiasan.</strong> Papan harga memakai angka nyata dari katalog, dengan nama usaha dan sumbernya. Kolom kanan mengisi ruang dengan informasi, bukan dekorasi.</li>
+      <li><strong>Kejujuran ikut ditampilkan.</strong> Baris galon diberi catatan “indikatif”. Ini kebiasaan data di repo (priceConfidence) yang diterjemahkan ke halaman publik.</li>
+      <li>Risiko: papan harga panjang di 390 px. Jawabannya ada di CSS: nama usaha disembunyikan, harga tetap.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================================
+     H3 — Rak: the object shelf composition
+     ====================================================================== -->
+<section class="variant" id="h3" data-name="H3 Rak" hidden>
+  <div class="hero" style="background:var(--wash-end)">
+    <div class="topline">
+      <div class="wordmark"><img src="assets/brand_star.svg" alt="">LagiButuh</div>
+      <nav class="topnav">
+        <a href="#h3">Laundry</a>
+        <a href="#h3">Depot air</a>
+        <a class="enter" href="#h3">Masuk</a>
+      </nav>
+    </div>
+
+    <div class="wrap" style="padding-top:clamp(20px,3vw,34px); padding-bottom:clamp(26px,4vw,40px)">
+      <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:end" class="h3grid">
+        <div>
+          <p class="kicker">Satu pesanan, diantar ke rumah</p>
+          <h1 class="display display--m" style="margin-top:12px">Cucian menumpuk.<br>Galon habis.<br>Tinggal pesan.</h1>
+        </div>
+        <div style="padding-bottom:6px">
+          <p class="meta" style="max-width:38ch">Pilih dari 26 usaha di sekitar Batam, tentukan jam jemput, lalu biarkan kurir toko yang mengambil dan mengantar. Statusnya bisa kamu buka kapan saja.</p>
+          <div class="actions" style="margin-top:16px">
+            <a class="btn" href="#h3">Lihat layanan di sekitar saya</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="shelf">
+        <div class="shelf__item">
+          <svg viewBox="0 0 160 200" role="img" aria-label="Galon air"><use href="#gallon"/></svg>
+          <div class="shelf__cap"><b>Depot air</b><span>Rp8.000–11.000 /galon</span></div>
+        </div>
+        <div class="shelf__item">
+          <svg viewBox="0 0 220 160" role="img" aria-label="Keranjang cucian"><use href="#basket"/></svg>
+          <div class="shelf__cap"><b>Laundry</b><span>mulai Rp7.000 /kg</span></div>
+        </div>
+        <div class="shelf__item">
+          <img src="assets/brand_header_box.svg" alt="Ilustrasi paket antar">
+          <div class="shelf__cap"><b>Antar-jemput</b><span>dijemput &amp; diantar</span></div>
+        </div>
+      </div>
+      <p class="small" style="padding:10px 0 34px">Harga galon masih indikatif pasar; depot mengonfirmasi saat pesanan diterima.</p>
+    </div>
+  </div>
+
+  <div class="why">
+    <h3>Kenapa komposisi ini</h3>
+    <ul>
+      <li><strong>Benda sebelum kalimat.</strong> Tiga objek berdiri di satu garis tanah: yang dibeli (galon, cucian) dan tempat membelinya (toko). Ini cara paling langsung menyatakan tiga hal yang dijual.</li>
+      <li><strong>Tipografi kecil, bukan besar.</strong> Headline pendek di kiri atas, lalu ruang; perhatian jatuh ke objek dan label harganya. Ini kebalikan dari H2, untuk menguji mana yang lebih cepat dipahami.</li>
+      <li><strong>Aset nyata, bukan ilustrasi baru.</strong> Paket memakai `brand_header_box.svg`; galon dan keranjang digambar dengan konstruksi yang sama. Versi pertama memakai `brand_header_shop.svg`, tetapi hijau toko itu tenggelam di bidang near-white. Paket kraft memisahkan dirinya sendiri, dan itulah yang dibutuhkan satu baris tiga objek.</li>
+      <li>Risiko: pada 390 px tiga objek menjadi sempit. CSS menurunkan label menjadi dua baris; objek tetap tiga kolom karena perbandingan harga adalah intinya.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================================
+     H4 — Pesanan: the product-in-hero composition
+     ====================================================================== -->
+<section class="variant" id="h4" data-name="H4 Pesanan" hidden>
+  <div class="hero lime-field">
+    <div class="topline">
+      <div class="wordmark"><img src="assets/brand_star.svg" alt="">LagiButuh</div>
+      <nav class="topnav">
+        <a href="#h4">Laundry</a>
+        <a href="#h4">Depot air</a>
+        <a class="enter" href="#h4">Masuk</a>
+      </nav>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="kicker">Pesan · Lacak · Terima</p>
+        <h1 class="display" style="margin-top:14px">Pesan, lacak,<br>terima — ada<br>bukti.</h1>
+        <p class="lead">Setiap pesanan punya kode, status, dan waktu. Saat barang diserahkan, kurir memasukkan PIN 6 digit dan mengunggah foto.</p>
+        <div class="actions">
+          <a class="btn btn--lg" href="#h4">Lihat layanan di sekitar saya</a>
+          <a class="btn btn--quiet" href="#h4">Lihat cara kerjanya</a>
+        </div>
+        <div class="hero__facts">
+          <span><b>5</b> tahap, satu rel</span>
+          <span>PIN 6 digit</span>
+          <span>Foto bukti antar</span>
+        </div>
+      </div>
+
+      <div style="padding-bottom:clamp(30px,5vw,64px)">
+        <div class="order">
+          <div class="order__top">
+            <div>
+              <div class="order__code">PESANAN LB-2606-0412</div>
+              <p class="order__store">QnC Laundry NBL Baloi</p>
+              <p class="order__serv">Cuci Kering Lipat · 7,5 kg</p>
+            </div>
+            <span class="pill pill--amber">Menunggu bayar</span>
+          </div>
+          <div class="order__rows">
+            <div class="order__row"><span>Dijemput</span><b>14.12 · Joko</b></div>
+            <div class="order__row"><span>Selesai diperkirakan</span><b>Hari ini, ± 16.30</b></div>
+            <div class="order__row"><span>Antar ke</span><b>Baloi Permai</b></div>
+          </div>
+          <div class="order__total"><span>TOTAL</span><b class="tnum">Rp52.500</b></div>
+        </div>
+        <p class="small" style="margin-top:12px; max-width:34ch">Contoh pesanan dari katalog Batam. Nama usaha dan harga nyata; nomor pesanan ilustrasi.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="why">
+    <h3>Kenapa komposisi ini</h3>
+    <ul>
+      <li><strong>Produk sebagai gambar utama.</strong> Tidak ada ilustrasi; yang tampil adalah kartu pesanan dengan bidang yang benar-benar ada di aplikasi. Ini menguji apakah produknya sendiri cukup menarik untuk hero.</li>
+      <li><strong>Menjawab “apa yang saya dapat”.</strong> Kode, status, jam jemput, perkiraan selesai, total. Pengunjung melihat hasil akhir sebelum mendaftar.</li>
+      <li><strong>Tetap jujur.</strong> Kartu diberi label “contoh pesanan”; nomor pesanan adalah ilustrasi. Tidak ada angka pengguna atau ulasan yang dibuat-buat.</li>
+      <li>Risiko: terasa seperti dashboard promosi buatan. Jawaban: hanya field yang nyata, tanpa grafik, tanpa avatar stok, dan tetap satu warna aksi.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================================
+     Headline studies (always visible, outside the variants)
+     ====================================================================== -->
+<section style="background:#fff; padding:clamp(36px,5vw,64px) 0">
+  <div class="wrap">
+    <p class="kicker">Studi headline</p>
+    <h2 class="display display--m" style="margin-top:10px; max-width:20ch">Enam kalimat, satu pekerjaan.</h2>
+    <p class="lead" style="max-width:62ch">Setiap kalimat diuji pada dua hal: apakah orang tahu apa yang dijual, dan apakah kalimat itu masih terbaca di 390 px tanpa empat baris.</p>
+
+    <div style="margin-top:clamp(24px,4vw,40px); border-top:1.5px solid var(--ink)">
+      <div style="display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:20px; padding:20px 0; border-bottom:1px solid var(--blue-border); align-items:baseline" class="hs">
+        <p class="display--s" style="margin:0">Pintu rumahmu jadi tempat barang datang.</p>
+        <p class="small" style="margin:0"><b style="color:var(--ink)">Dipakai di H1.</b> Paling hangat, paling tidak umum. Menyebut rumah, bukan aplikasi. Di 390 px menjadi empat baris.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:20px; padding:20px 0; border-bottom:1px solid var(--blue-border); align-items:baseline" class="hs">
+        <p class="display--s" style="margin:0">Tahu harganya sebelum dipesan.</p>
+        <p class="small" style="margin:0"><b style="color:var(--ink)">Dipakai di H2.</b> Menyerang keberatan nomor satu di survei (78% minta harga transparan). Pendek, dua baris di ponsel.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:20px; padding:20px 0; border-bottom:1px solid var(--blue-border); align-items:baseline" class="hs">
+        <p class="display--s" style="margin:0">Cucian menumpuk. Galon habis. Tinggal pesan.</p>
+        <p class="small" style="margin:0"><b style="color:var(--ink)">Dipakai di H3.</b> Paling konkret dan paling manusia. Tiga kalimat pendek, cocok untuk tipe besar karena ritmenya.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:20px; padding:20px 0; border-bottom:1px solid var(--blue-border); align-items:baseline" class="hs">
+        <p class="display--s" style="margin:0">Pesan, lacak, terima — ada bukti.</p>
+        <p class="small" style="margin:0"><b style="color:var(--ink)">Dipakai di H4.</b> Menyebut tiga pekerjaan dan satu janji. Paling lengkap, paling mirip bahasa fitur; menang jika audiensnya sudah tahu kategori ini.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:20px; padding:20px 0; border-bottom:1px solid var(--blue-border); align-items:baseline" class="hs">
+        <p class="display--s" style="margin:0">Butuh laundry atau galon? Sekali pesan, sampai rumah.</p>
+        <p class="small" style="margin:0"><b>Ditolak.</b> “Sekali pesan” terlalu dekat dengan slogannya layanan antar mana pun, dan kalimat tanya melemahkan judul.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:20px; padding:20px 0; border-bottom:1px solid var(--blue-border); align-items:baseline" class="hs">
+        <p class="display--s" style="margin:0">Layanan harian, dijemput dan diantar.</p>
+        <p class="small" style="margin:0"><b>Ditolak.</b> “Layanan harian” adalah istilah industri, bukan kata yang dipakai orang Batam saat memesan galon.</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:18px">Semua kalimat memakai kata kerja dan benda. Tidak ada “platform”, “solusi”, “ekosistem”, atau “terhubung”.</p>
+  </div>
+</section>
+
+</div>
+
+<script src="study.js"></script>
+<style>
+  @media (max-width: 860px) {
+    .h2grid, .h3grid { grid-template-columns: minmax(0,1fr) !important; }
+    .hs { grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; }
+  }
+</style>
+</body>
+</html>
